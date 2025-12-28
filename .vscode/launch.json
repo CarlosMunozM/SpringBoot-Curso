@@ -1,0 +1,24 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-SpringbootWebApplication<springboot-web>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.carlos.curso.springboot.webapp.springboot_web.SpringbootWebApplication",
+            "projectName": "springboot-web",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-SpringbootDiApplication<springboot-di>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.carlos.springboot.di.app.springboot_di.SpringbootDiApplication",
+            "projectName": "springboot-di",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

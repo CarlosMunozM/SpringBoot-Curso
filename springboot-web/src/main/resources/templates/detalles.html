@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${titulo}"> </title>
+</head>
+
+<body>
+    <h1 th:text="${titulo}"></h1>
+    <ul>
+        <li th:text="${usuario.nombre}"></li>
+        <li th:text="${usuario.apellido}"></li>
+        <li th:if="${usuario.email != null}" th:text="${usuario.email}"></li>
+        <li th:if="${usuario.email == null}" th:text="${'No tiene email'}"></li>
+    </ul>
+    <a th:href="@{/lista}">ver listado</a><br>
+    <a th:href="@{'/api/params/mensaje?mensaje=' + ${titulo}}">ver mensaje</a><br>
+    <a th:href="@{/api/params/mensaje(mensaje=${titulo})}">ver mensaje2</a><br>
+    <a th:href="@{/api/params/mensaje(mensaje='Mensaje estatico')}">ver mensaje3</a><br>
+    <a th:href="@{/api/params/bar(texto='Mensaje estatico', codigo=1567)}">ver mix 2 param</a><br>
+    <a th:href="@{'/api/var/baz/' + ${titulo}}">ver var path variable</a><br>
+    <a th:href="@{/api/var/baz/Hola que tal}">ver var path variable 2</a><br>
+</body>
+
+</html>

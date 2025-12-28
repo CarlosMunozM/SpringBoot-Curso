@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${titulo}">Document</title>
+</head>
+<body>
+    <h1 th:text="${titulo}"></h1>
+    <div th:if="${listaUsuarios.isEmpty()}" th:text="${'No tiene elementos usuarios'}"></div>
+
+    <table th:if="${!listaUsuarios.isEmpty()}">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="usuario : ${listaUsuarios}">
+                <td th:text="${usuario.nombre}"></td>
+                <td th:text="${usuario.apellido}"></td>
+                <td th:if="${usuario.email != null}" th:text="${usuario.email}"></td>
+                <td th:if="${usuario.email == null}" th:text="${'No tiene email'}"></td>
+                <td th:if="${!(usuario.email != null)}" th:text="${'No tiene email'}"></td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
